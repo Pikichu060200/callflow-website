@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Garage Door Call Flow</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background:#f4f6f8;
+margin:0;
+padding:0;
+}
+
+header{
+background:#1e3a8a;
+color:white;
+padding:20px;
+text-align:center;
+font-size:24px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+margin-bottom:20px;
+}
+
+button{
+background:#2563eb;
+color:white;
+border:none;
+padding:12px 20px;
+margin:5px;
+border-radius:6px;
+cursor:pointer;
+font-size:15px;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+.script{
+background:#eef2ff;
+padding:15px;
+border-radius:6px;
+margin-top:10px;
+}
+
+textarea{
+width:100%;
+height:120px;
+padding:10px;
+border-radius:6px;
+border:1px solid #ccc;
+margin-top:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+Garage Door Call Flow Assistant
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Opening</h2>
+<div class="script">
+Garage door this is (Your name), what's going on with your door?
+</div>
+
+<button onclick="show('probe')">Customer Explains Issue</button>
+</div>
+
+
+<div id="probe" class="card" style="display:none;">
+<h2>Probing Questions</h2>
+
+<div class="script">
+• How long has it been like that?<br>
+• Is your car stuck inside?
+</div>
+
+<button onclick="show('appointment')">Offer Appointment</button>
+<button onclick="show('price1')">Customer Asks Price</button>
+
+</div>
+
+
+<div id="appointment" class="card" style="display:none;">
+<h2>Offer Appointment</h2>
+
+<div class="script">
+I can have our tech come out, take a look, and give you an exact quote on the spot.  
+I can get someone out to you today or tomorrow — what time works best for you?
+</div>
+
+<button onclick="show('collect')">Customer Agrees</button>
+<button onclick="show('price1')">Customer Wants Price</button>
+
+</div>
+
+
+<div id="price1" class="card" style="display:none;">
+<h2>Price Objection</h2>
+
+<div class="script">
+It depends on what's going on with your door.  
+I can have our tech come out, take a look, and give you an exact quote on the spot.
+</div>
+
+<button onclick="show('price2')">Customer Asks Again</button>
+
+</div>
+
+
+<div id="price2" class="card" style="display:none;">
+<h2>2nd Price Objection</h2>
+
+<div class="script">
+I understand, and I don’t want to give you the wrong price.  
+Every door is different — the technician will check it and give you the exact cost before starting.  
+You can decide then. Does that work?
+</div>
+
+</div>
+
+
+<div id="collect" class="card" style="display:none;">
+<h2>Collect Customer Info</h2>
+
+<div class="script">
+Can I have your first and last name,  
+your complete address, and the best phone number to reach you?
+</div>
+
+<button onclick="show('confirm')">Customer Provided Info</button>
+
+</div>
+
+
+<div id="confirm" class="card" style="display:none;">
+<h2>Confirm Appointment</h2>
+
+<div class="script">
+So I can have somebody over (Date and Time), does that work for you?
+</div>
+
+<button onclick="show('home')">Customer Said Yes</button>
+
+</div>
+
+
+<div id="home" class="card" style="display:none;">
+<h2>Home Confirmation</h2>
+
+<div class="script">
+Great, and are you going to be home all day?
+</div>
+
+<button onclick="show('closing')">Customer Is Home</button>
+
+</div>
+
+
+<div id="closing" class="card" style="display:none;">
+<h2>Closing Script</h2>
+
+<div class="script">
+Perfect. I'll have our technician call you once he's on his way so you'll know what time he'll arrive.  
+I'll also send you a confirmation message for your appointment.  
+If you have questions, you can reply to that message or call the number there to reach me directly.
+</div>
+
+<div class="script">
+Okay, thanks and bye for now.
+</div>
+
+</div>
+
+
+<div class="card">
+<h2>Quick SMS Templates</h2>
+
+<textarea>
+Technician Arrival:
+
+Hi! This is (Your name) from Garage Door 😊
+Our technician has arrived and is currently outside your home.
+Please let us know when you're ready. Thanks!
+</textarea>
+
+<textarea>
+Follow-up Scheduling:
+
+Hi! This is (Your name) from Garage Door 😊
+Just checking if you'd like to schedule a technician visit.
+Reply with your preferred date and time and we'll book it.
+</textarea>
+
+<textarea>
+Missed Appointment:
+
+Hi! This is (Your name) from Garage Door 😊
+We weren’t able to complete your scheduled visit today.
+Would you like to reschedule?
+</textarea>
+
+</div>
+
+</div>
+
+<script>
+
+function show(id){
+
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+if(card.id){
+card.style.display="none";
+}
+});
+
+document.getElementById(id).style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
